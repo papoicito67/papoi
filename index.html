@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wonderland 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #315c50, #173a31 50%, #091c19);
+    color: #fff1d5;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+}
+
+.flake {
+    position: absolute;
+    top: -25px;
+    color: white;
+    text-shadow: 0 0 8px #b8eaff;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    from {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    to {
+        transform: translate(50px, 110vh) rotate(360deg);
+        opacity: .2;
+    }
+}
+
+.container {
+    width: min(92%, 720px);
+    margin: 30px auto;
+    padding: 28px 20px;
+    border: 2px solid #c9a45b;
+    border-radius: 25px;
+    background: rgba(7, 29, 23, .9);
+    box-shadow: 0 0 30px rgba(218, 183, 104, .2);
+    position: relative;
+    z-index: 1;
+}
+
+.decoration {
+    color: #e6c57e;
+    letter-spacing: 7px;
+    margin: 15px 0;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    color: #fff0d0;
+    text-shadow: 0 0 20px #d5ac62;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    to { text-shadow: 0 0 35px #f7d98e; }
+}
+
+.subtitle {
+    font-size: 2rem;
+    color: #d9b76d;
+    margin: 8px 0 20px;
+}
+
+.intro {
+    line-height: 1.8;
+    color: #f3e5c8;
+    margin: 20px 0;
+}
+
+/* ÁRBOL NAVIDEÑO */
+
+.tree-container {
+    margin: 25px auto;
+    max-width: 540px;
+    border: 2px solid #c9a45b;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 214, 130, .2);
+}
+
+.tree-container img {
+    display: block;
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.caption {
+    padding: 14px;
+    color: #e9cd91;
+    font-size: 1.1rem;
+    background: #203c30;
+}
+
+h2 {
+    color: #e8c77e;
+    margin: 25px 0 16px;
+    font-size: 1.6rem;
+}
+
+.gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d5b36a, transparent);
+    margin: 28px 0;
+}
+
+/* CUENTA REGRESIVA */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.time-box {
+    background: linear-gradient(145deg, #315544, #203d32);
+    border: 1px solid #c9a45b;
+    border-radius: 15px;
+    padding: 15px 4px;
+}
+
+.time-box span {
+    display: block;
+    font-size: clamp(1.4rem, 5vw, 2.3rem);
+    color: #ffdf9b;
+    font-weight: bold;
+}
+
+.time-box small {
+    display: block;
+    font-size: .65rem;
+    margin-top: 5px;
+    color: #f1e1c0;
+}
+
+#countdownMessage {
+    color: #f5d995;
+    margin-top: 15px;
+}
+
+.details {
+    line-height: 2.3;
+    font-size: 1.05rem;
+}
+
+button {
+    border: 1px solid #e5c47d;
+    background: linear-gradient(135deg, #d2ad65, #a77a36);
+    color: #193127;
+    padding: 13px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: .95rem;
+    margin: 7px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #f5d99b;
+}
+
+.footer {
+    color: #e7c77e;
+    margin-top: 25px;
+    font-size: 1.2rem;
+}
+
+@media(max-width: 480px) {
+    .container { padding: 20px 13px; }
+    .tree-container img { height: 300px; }
+    .countdown { gap: 5px; }
+    .time-box { padding: 12px 2px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<main class="container">
+
+    <div class="decoration">✧ ❄ ✧ 🎄 ✧ ❄ ✧</div>
+
+    <h1>Christmas</h1>
+    <div class="subtitle">Wonderland</div>
+
+    <p class="intro">
+        ✨ ¡Estás cordialmente invitado! ✨<br>
+        La Navidad es más mágica cuando la compartimos
+        con las personas que queremos.
+    </p>
+
+    <!-- ÁRBOL NAVIDEÑO -->
+
+    <div class="tree-container">
+        <img
+        src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1000&auto=format&fit=crop"
+        alt="Árbol de Navidad decorado con luces y adornos"
+        >
+        <div class="caption">
+            🎄 Nuestro árbol mágico 🎄
+        </div>
+    </div>
+
+    <h2>✨ Una noche mágica ✨</h2>
+
+    <p class="intro">
+        Luces brillantes, regalos, alegría y momentos inolvidables.
+        ¡Ven a celebrar con nosotros!
+    </p>
+
+    <div class="gold-line"></div>
+
+    <h2>⏳ Faltan para Navidad</h2>
+
+    <div class="countdown">
+
+        <div class="time-box">
+            <span id="days">00</span>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SEGUNDOS</small>
+        </div>
+
+    </div>
+
+    <p id="countdownMessage">
+        🎄 ¡Cada segundo nos acerca a la Navidad! 🎄
+    </p>
+
+    <div class="gold-line"></div>
+
+    <h2>🎁 ¡Te esperamos!</h2>
+
+    <div class="details">
+        📅 Fecha: 25 de diciembre de 2026<br>
+        🕒 Hora: Por confirmar<br>
+        📍 Lugar: Por confirmar
+    </div>
+
+    <div style="margin-top:25px">
+
+        <button onclick="toggleSnow()">
+            ❄️ Nieve ON / OFF
+        </button>
+
+        <button onclick="celebrate()">
+            ✨ ¡Más magia!
+        </button>
+
+    </div>
+
+    <div class="footer">
+        ❄️ Que comience la magia navideña ❄️
+    </div>
+
+    <div class="decoration">
+        ✧ 🎄 ✧ 🎁 ✧ 🎄 ✧
+    </div>
+
+</main>
+
+<script>
+
+/* FECHA DE NAVIDAD 2026 */
+
+const eventDate = new Date(2026, 11, 25, 0, 0, 0).getTime();
+
+/* NIEVE AUTOMÁTICA */
+
+let snowEnabled = true;
+
+const snowContainer = document.getElementById("snow");
+
+function createSnow() {
+
+    if (!snowEnabled) return;
+
+    const flake = document.createElement("div");
+
+    flake.className = "flake";
+
+    const symbols = ["❄", "❅", "❆", "✧", "❉"];
+
+    flake.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    flake.style.left = Math.random() * 100 + "vw";
+
+    flake.style.fontSize =
+        (Math.random() * 12 + 7) + "px";
+
+    flake.style.animationDuration =
+        (Math.random() * 6 + 5) + "s";
+
+    snowContainer.appendChild(flake);
+
+    setTimeout(() => flake.remove(), 12000);
+}
+
+setInterval(createSnow, 180);
+
+/* NIEVE ON Y OFF */
+
+function toggleSnow() {
+
+    snowEnabled = !snowEnabled;
+
+    if (!snowEnabled) {
+        snowContainer.innerHTML = "";
+    }
+}
+
+/* RELOJ NAVIDEÑO */
+
+function updateCountdown() {
+
+    const distance = eventDate - Date.now();
+
+    if (distance <= 0) {
+
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+            document.getElementById(id).textContent = "00";
+        });
+
+        document.getElementById("countdownMessage").textContent =
+            "🎄 ¡FELIZ NAVIDAD! 🎄";
+
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor((distance / 3600000) % 24);
+    const minutes = Math.floor((distance / 60000) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* LLUVIA EXTRA DE NIEVE */
+
+function celebrate() {
+
+    snowEnabled = true;
+
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createSnow, i * 45);
+    }
+
+    const title = document.querySelector("h1");
+
+    title.style.textShadow = "0 0 35px gold, 0 0 60px white";
+
+    setTimeout(() => {
+        title.style.textShadow = "0 0 20px #d5ac62";
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
